@@ -4,6 +4,7 @@ create table quiz_question (
     prompt varchar(500) not null,
     answer text not null,
     image_url text not null,
+    clip_url text,
     youtube_url text not null,
     timestamp_seconds integer not null default 0,
     member_name varchar(100),
@@ -17,7 +18,7 @@ create table quiz_session (
     id uuid primary key,
     started_at timestamptz not null default now(),
     finished_at timestamptz,
-    total_questions integer not null default 10,
+    total_questions integer not null default 5,
     correct_count integer not null default 0,
     close_count integer not null default 0,
     wrong_count integer not null default 0

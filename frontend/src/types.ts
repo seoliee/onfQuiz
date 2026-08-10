@@ -3,6 +3,7 @@ export type QuizQuestion = {
   prompt: string;
   answer: string;
   imageUrl: string;
+  clipUrl?: string | null;
   timestamp: number;
   contentTitle: string;
   youtubeUrl: string;
@@ -15,4 +16,3 @@ export type EvaluationResult = {
   judgement: "CORRECT" | "CLOSE" | "WRONG";
   score: number;
 };
-

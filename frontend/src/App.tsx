@@ -11,6 +11,7 @@ type AnswerRecord = {
 };
 
 const SHARE_VARIANTS: ShareVariant[] = ["A", "B", "C", "D"];
+const HOME_SCENE_PREVIEW_IMAGE = "/scene-preview.jpg";
 
 const PLACEHOLDER_IMAGE =
   'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="%23d8e8c6"/><stop offset="1" stop-color="%23fbf8ee"/></linearGradient></defs><rect width="800" height="600" fill="url(%23g)"/><circle cx="630" cy="120" r="120" fill="%23ecd39f" fill-opacity="0.55"/><circle cx="180" cy="470" r="150" fill="%23bfd8a7" fill-opacity="0.6"/><text x="50%25" y="46%25" text-anchor="middle" fill="%235f7a46" font-size="34" font-family="Pretendard, Arial, sans-serif" font-weight="700">ONF QUIZ</text><text x="50%25" y="54%25" text-anchor="middle" fill="%238b7d73" font-size="20" font-family="Pretendard, Arial, sans-serif">SCENE PREVIEW</text></svg>';
@@ -21,6 +22,7 @@ const DEMO_QUESTIONS: QuizQuestion[] = [
     prompt: "효진이 장면을 보며 다음에 이어질 대사를 맞혀보세요.",
     answer: "우리 이 장면 진짜 기억나지?",
     imageUrl: PLACEHOLDER_IMAGE,
+    clipUrl: "",
     timestamp: 74,
     contentTitle: "ONF 자체 콘텐츠 EP.1",
     youtubeUrl: "https://www.youtube.com/results?search_query=ONF"
@@ -30,6 +32,7 @@ const DEMO_QUESTIONS: QuizQuestion[] = [
     prompt: "와이엇이 분위기를 띄운 뒤 이어진 한마디는 무엇일까요?",
     answer: "이건 진짜 못 참지.",
     imageUrl: PLACEHOLDER_IMAGE,
+    clipUrl: "",
     timestamp: 138,
     contentTitle: "비하인드 클립",
     youtubeUrl: "https://www.youtube.com/results?search_query=ONF"
@@ -39,6 +42,7 @@ const DEMO_QUESTIONS: QuizQuestion[] = [
     prompt: "이션이 웃으면서 덧붙인 대사를 떠올려보세요.",
     answer: "그래도 결국 해내잖아 우리.",
     imageUrl: PLACEHOLDER_IMAGE,
+    clipUrl: "",
     timestamp: 203,
     contentTitle: "예능 출연 영상",
     youtubeUrl: "https://www.youtube.com/results?search_query=ONF"
@@ -244,8 +248,11 @@ function App() {
             </div>
 
             <div className="poster-card placeholder-card">
-              <div className="poster-glow" />
-              <span>SCENE PREVIEW</span>
+              <img
+                src={HOME_SCENE_PREVIEW_IMAGE}
+                alt="ONF scene preview"
+                className="poster-image"
+              />
             </div>
 
             <div className="soft-card">
@@ -253,7 +260,7 @@ function App() {
               <div className="rule-list">
                 <div className="rule-item">
                   <span className="rule-badge">1</span>
-                  <p>총 10문제, 제한 시간 없이 편하게 풀 수 있어요.</p>
+                  <p>총 5문제, 제한 시간 없이 편하게 풀 수 있어요.</p>
                 </div>
                 <div className="rule-item">
                   <span className="rule-badge">2</span>
@@ -322,11 +329,21 @@ function App() {
 
             <div className="quiz-visual">
               <span className="source-pill">{currentQuestion.contentTitle}</span>
-              <img
-                src={currentQuestion.imageUrl}
-                alt={currentQuestion.prompt}
-                className="quiz-image"
-              />
+              {currentQuestion.clipUrl ? (
+                <video
+                  src={currentQuestion.clipUrl}
+                  className="quiz-media"
+                  controls
+                  playsInline
+                  preload="metadata"
+                />
+              ) : (
+                <img
+                  src={currentQuestion.imageUrl}
+                  alt={currentQuestion.prompt}
+                  className="quiz-media"
+                />
+              )}
             </div>
 
             <div className="question-block">
