@@ -11,6 +11,7 @@ public record QuizAttemptResultDto(
         Judgement judgement,
         int score,
         String imageUrl,
+        String clipUrl,
         String youtubeUrl,
         long timestamp
 ) {

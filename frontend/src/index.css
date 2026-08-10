@@ -100,11 +100,11 @@ a {
 }
 
 .screen-home {
-  gap: 16px;
+  gap: 18px;
 }
 
 .hero-block {
-  padding-top: 10px;
+  padding-top: 6px;
   text-align: center;
 }
 
@@ -129,7 +129,7 @@ a {
 }
 
 .hero-block h1 {
-  margin: 18px 0 12px;
+  margin: 16px 0 10px;
   font-size: 29px;
   line-height: 1.33;
   color: var(--text-strong);
@@ -165,30 +165,33 @@ a {
 }
 
 .poster-card {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   display: grid;
   place-items: center;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 20px 38px rgba(86, 73, 59, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
 }
 
-.poster-glow {
+.poster-image {
   position: absolute;
-  width: 180px;
-  height: 180px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.5);
-  filter: blur(18px);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 34%;
 }
 
-.poster-card span {
-  position: relative;
-  z-index: 1;
-  padding: 7px 14px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.9);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--green-deep);
+.poster-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(52, 43, 34, 0.16) 100%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.22), transparent 42%);
+  pointer-events: none;
 }
 
 .soft-card,
@@ -417,7 +420,7 @@ a {
   aspect-ratio: 4 / 3;
 }
 
-.quiz-image {
+.quiz-media {
   width: 100%;
   height: 100%;
   object-fit: cover;

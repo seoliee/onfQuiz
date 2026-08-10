@@ -5,6 +5,7 @@ public record QuestionDto(
         String prompt,
         String answer,
         String imageUrl,
+        String clipUrl,
         long timestamp,
         String contentTitle,
         String youtubeUrl,

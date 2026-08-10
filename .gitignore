@@ -8,4 +8,7 @@ frontend/dist/
 frontend/.vscode/
 frontend/*.tsbuildinfo
 backend/target/
+backend/build/
+backend/.gradle/
 backend/.idea/
+postgres-data/

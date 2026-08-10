@@ -20,7 +20,7 @@ import static org.springframework.http.HttpStatus.NOT_FOUND;
 @Service
 public class QuizService {
 
-    private static final int QUIZ_SIZE = 10;
+    private static final int QUIZ_SIZE = 5;
 
     private final QuizQuestionRepository questionRepository;
     private final QuizSessionRepository sessionRepository;
@@ -128,6 +128,7 @@ public class QuizService {
                             attempt != null ? attempt.getJudgement() : Judgement.WRONG,
                             attempt != null ? attempt.getScore() : 0,
                             question.getImageUrl(),
+                            question.getClipUrl(),
                             question.getYoutubeUrl(),
                             question.getTimestampSeconds()
                     );
@@ -177,6 +178,7 @@ public class QuizService {
                 question.getPrompt(),
                 question.getAnswer(),
                 question.getImageUrl(),
+                question.getClipUrl(),
                 question.getTimestampSeconds(),
                 question.getContentTitle(),
                 question.getYoutubeUrl(),
@@ -190,6 +192,7 @@ public class QuizService {
                 question.getId(),
                 question.getPrompt(),
                 question.getImageUrl(),
+                question.getClipUrl(),
                 question.getTimestampSeconds(),
                 question.getContentTitle(),
                 question.getYoutubeUrl(),

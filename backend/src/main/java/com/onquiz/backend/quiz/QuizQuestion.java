@@ -31,6 +31,9 @@ public class QuizQuestion {
     @Column(name = "image_url", nullable = false, columnDefinition = "text")
     private String imageUrl;
 
+    @Column(name = "clip_url", columnDefinition = "text")
+    private String clipUrl;
+
     @Column(name = "youtube_url", nullable = false, columnDefinition = "text")
     private String youtubeUrl;
 
@@ -73,6 +76,10 @@ public class QuizQuestion {
 
     public String getImageUrl() {
         return imageUrl;
+    }
+
+    public String getClipUrl() {
+        return clipUrl;
     }
 
     public String getYoutubeUrl() {
